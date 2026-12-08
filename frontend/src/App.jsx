@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import './App.css';
 
-// Cambia esto a false cuando tus amigos tengan listo el servidor FastAPI
-const USE_MOCK_BACKEND = true;
+// Cambia esto a true si quieres probar el frontend sin levantar FastAPI
+const USE_MOCK_BACKEND = false;
 const API_URL = 'http://127.0.0.1:8000/chat';
 
 const SUGGESTIONS = [
@@ -118,7 +118,7 @@ export default function App() {
         const response = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: textToSend }),
+          body: JSON.stringify({ mensaje: textToSend }),
         });
 
         if (!response.ok) {
@@ -126,7 +126,7 @@ export default function App() {
         }
 
         const data = await response.json();
-        replyText = data.response || data.reply || data.answer || JSON.stringify(data);
+        replyText = data.respuesta || data.response || data.reply || data.answer || JSON.stringify(data);
       }
 
       const botMsg = { id: `b-${Date.now()}`, role: 'bot', text: replyText };
