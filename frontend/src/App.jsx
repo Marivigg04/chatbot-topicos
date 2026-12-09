@@ -163,46 +163,52 @@ export default function App() {
   return (
     <div className={`app-container ${darkMode ? 'dark' : ''}`}>
       {/* Barra lateral */}
-      <aside className={`sidebar ${sidebarOpen ? '' : 'closed'}`}>
-        <button className="new-chat-btn" onClick={handleNewChat}>
-          <span>✎</span> Nueva pregunta
-        </button>
-
-        <div className="sidebar-section-title">Recientes</div>
-        <div className="chat-list">
-          {chats.map((chat) => (
-            <button
-              key={chat.id}
-              className={`chat-item ${chat.id === activeChatId ? 'active' : ''}`}
-              onClick={() => setActiveChatId(chat.id)}
-              title={chat.title}
-            >
-              <span>💬</span>
-              <span>{chat.title}</span>
-            </button>
-          ))}
+      <aside className={`sidebar ${sidebarOpen ? 'open' : 'collapsed'}`}>
+        <div className="sidebar-brand">
+          <button
+            type="button"
+            className="brand-badge"
+            onClick={() => setSidebarOpen((prev) => !prev)}
+            title={sidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral'}
+            aria-label={sidebarOpen ? 'Ocultar barra lateral' : 'Mostrar barra lateral'}
+          >
+            🎓
+          </button>
         </div>
+
+        {sidebarOpen && (
+          <>
+            <button type="button" className="new-chat-btn" onClick={handleNewChat}>
+              <span>✎</span> Nueva pregunta
+            </button>
+
+            <div className="sidebar-section-title">Recientes</div>
+            <div className="chat-list">
+              {chats.map((chat) => (
+                <button
+                  key={chat.id}
+                  type="button"
+                  className={`chat-item ${chat.id === activeChatId ? 'active' : ''}`}
+                  onClick={() => setActiveChatId(chat.id)}
+                  title={chat.title}
+                >
+                  <span>💬</span>
+                  <span>{chat.title}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        )}
       </aside>
 
       {/* Área principal */}
       <main className="main-area">
         <header className="topbar">
-          <div className="topbar-left">
-            <button
-              className="menu-btn"
-              onClick={() => setSidebarOpen((prev) => !prev)}
-              title="Mostrar/ocultar menú"
-            >
-              ☰
-            </button>
-            <div className="brand-badge">🎓</div>
-            <div className="brand-info">
-              <h1>Chatbot Tópicos</h1>
-              <span>Big Data, IA y Blockchain</span>
-            </div>
-          </div>
-
-          <button className="theme-btn" onClick={() => setDarkMode((prev) => !prev)}>
+          <button
+            type="button"
+            className="theme-btn"
+            onClick={() => setDarkMode((prev) => !prev)}
+          >
             <span>{darkMode ? '☀️' : '🌙'}</span>
             <span>{darkMode ? 'Modo claro' : 'Modo oscuro'}</span>
           </button>
@@ -221,6 +227,7 @@ export default function App() {
                   {SUGGESTIONS.map((item, idx) => (
                     <button
                       key={idx}
+                      type="button"
                       className="suggestion-card"
                       onClick={() => sendMessage(item.question)}
                     >
@@ -243,6 +250,7 @@ export default function App() {
                       <span className="bot-name">Chatbot Tópicos</span>
                       <div className="bot-text">{msg.text}</div>
                       <button
+                        type="button"
                         className="copy-btn"
                         onClick={() => handleCopy(msg.id, msg.text)}
                       >
